@@ -1,0 +1,40 @@
+package practice;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+public class SeparateWindows {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+		
+		JavascriptExecutor js;
+		String url="https://www.hyrtutorials.com/p/waits-demo.html";
+		WebDriver driver=new ChromeDriver();
+		driver.manage().window().maximize();
+		driver.get(url);
+		js=(JavascriptExecutor) driver;
+		js.executeScript("window.scrollBy(0,300)");
+		WebElement button=driver.findElement(By.id("btn1"));
+		button.click();
+		WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(5));
+	    wait.until(ExpectedConditions.attributeContains(button, "disabled", "true"));
+	    boolean isbuttonDisabled = button.getAttribute("disabled") != null;
+if (isbuttonDisabled) {
+            System.out.println("The button is disabled.");
+        } else {
+            System.out.println("The button is NOT disabled.");
+        }
+
+         driver.quit();
+	}
+}
+	
+	
