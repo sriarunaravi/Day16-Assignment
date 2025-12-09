@@ -1,0 +1,11 @@
+Wait:
+It waits dynamically until a certain condition is met like element is visible,button to be clickable or present.
+It's specifically designed for use in Selenium tests and makes your tests more robust by waiting for elements to become available or conditions to be true.
+The wait is designed to make the test more flexible and efficient by waiting only for as long as necessary for the condition to be true.
+     EXAMPLE:With WebDriverWait,you can wait for an element to be clickable or visible and if it becomes ready before the maximum time is reached,it will proceed immediately without waiting the full duration.
+Thread.sleep():
+It pauses the execution of the program for a specific amount of time regardless of any conditions or whether the element is ready or not.
+The test execution is paused for a fixed time,even if the condition is met earlier than the specified time.
+It is a general purpose Java function for pausing the thread for a certain period of time not designed for Selenium specific use.
+The code execution is paused for exactly the time you specify even if the condition you're waiting for has already occurred.
+    EXAMPLE:If you write Thread.sleep(5000);it will wait for exactly 5 seconds, no matter if the page has finished loading or an element is visible before that.
